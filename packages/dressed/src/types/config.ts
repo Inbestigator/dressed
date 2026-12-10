@@ -200,7 +200,9 @@ export type BaseData<D extends CallableFunction> = { default: D };
 
 /** A standard command data object. */
 export interface CommandData extends BaseData<(interaction: CommandInteraction) => unknown> {
-  autocomplete?: (interaction: CommandAutocompleteInteraction) => unknown;
+  // Methods, so each handler can take its own command type (method parameters are bivariant)
+  default(interaction: CommandInteraction<keyof typeof ApplicationCommandType>): unknown;
+  autocomplete?(interaction: CommandAutocompleteInteraction): unknown;
   config?: CommandConfig;
 }
 
