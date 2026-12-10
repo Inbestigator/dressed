@@ -82,8 +82,8 @@ export async function handleRequest(
   const body = await req.text();
   const verified = await verifySignature(
     body,
-    req.headers.get("x-signature-ed25519") as string,
-    req.headers.get("x-signature-timestamp") as string,
+    req.headers.get("x-signature-ed25519"),
+    req.headers.get("x-signature-timestamp"),
   );
 
   if (!verified) {
