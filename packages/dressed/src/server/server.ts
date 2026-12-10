@@ -53,7 +53,10 @@ export function createServer(
     let observeRes: ((r: Response) => void) | undefined;
     hooks.onServerRequest?.(stdReq.clone(), new Promise<Response>((r) => (observeRes = r)));
 
-    const handlerRes = await handleRequest(stdReq, commands, components, events, hooks);
+    const handlerRes = await handleRequest(stdReq, commands, components, events, hooks).catch((error) => {
+      logger.error(error);
+      return new Response(null, { status: 500 });
+    });
 
     observeRes?.(handlerRes.clone());
 
