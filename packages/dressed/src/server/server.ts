@@ -1,4 +1,4 @@
-import { createServer as createHttpServer, type Server } from "node:http";
+import type { Server } from "node:http";
 import {
   type APIInteraction,
   type APIWebhookEvent,
@@ -33,7 +33,8 @@ export function createServer(
   const hooks = { ...dressedConfig.hooks, ...config.hooks };
   const port = config.port ?? 3000;
   const endpoint = new URL(config.endpoint ?? "/", `http://localhost:${port}`);
-  const server = createHttpServer(async (req, res) => {
+  // Not a static import, so serverless bots that only use handleRequest never load node:http
+  const server = process.getBuiltinModule("node:http").createServer(async (req, res) => {
     if (new URL(req.url ?? "/", endpoint).pathname !== endpoint.pathname) {
       return res.writeHead(404).end();
     } else if (req.method !== "POST") {
