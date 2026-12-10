@@ -155,16 +155,16 @@ export async function handleEvent(
   events: Events,
   event: APIWebhookEvent,
   hooks: Pick<NonNullable<DressedConfig["hooks"]>, "onBeforeEvent" | "onUnknownEvent"> = dressedConfig.hooks ?? {},
-): Promise<200 | 202 | 404> {
+): Promise<204 | 404> {
   switch (event.type) {
     case ApplicationWebhookType.Ping: {
       logger.succeed("Received ping test");
-      return 200;
+      return 204;
     }
     case ApplicationWebhookType.Event: {
       const runEvent = typeof events === "function" ? events : setupEvents(events);
       await runEvent(event.event, { before: hooks.onBeforeEvent, unknown: hooks.onUnknownEvent }, "default");
-      return 202;
+      return 204;
     }
     default: {
       logger.error(new Error("Received invalid event", { cause: event }));
