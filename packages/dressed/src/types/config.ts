@@ -200,7 +200,7 @@ export type BaseData<A extends unknown[]> = { default(...args: A): unknown };
 
 /** A standard command data object. */
 export interface CommandData extends BaseData<[interaction: CommandInteraction<keyof typeof ApplicationCommandType>]> {
-  autocomplete?: (interaction: CommandAutocompleteInteraction) => unknown;
+  autocomplete?(interaction: CommandAutocompleteInteraction): unknown;
   config?: CommandConfig;
 }
 
