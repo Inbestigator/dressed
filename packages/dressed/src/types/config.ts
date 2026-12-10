@@ -196,13 +196,11 @@ type PrimaryEntryPointConfig = CommandTypeConfig<
 /** Configuration for a specific command. */
 export type CommandConfig = ChatInputConfig | ContextMenuConfig | PrimaryEntryPointConfig;
 
-export type BaseData<D extends CallableFunction> = { default: D };
+export type BaseData<A extends unknown[]> = { default(...args: A): unknown };
 
 /** A standard command data object. */
-export interface CommandData extends BaseData<(interaction: CommandInteraction) => unknown> {
-  // Methods, so each handler can take its own command type (method parameters are bivariant)
-  default(interaction: CommandInteraction<keyof typeof ApplicationCommandType>): unknown;
-  autocomplete?(interaction: CommandAutocompleteInteraction): unknown;
+export interface CommandData extends BaseData<[interaction: CommandInteraction<keyof typeof ApplicationCommandType>]> {
+  autocomplete?: (interaction: CommandAutocompleteInteraction) => unknown;
   config?: CommandConfig;
 }
 
@@ -211,7 +209,7 @@ export type Category = "buttons" | "modals" | "selects";
 /** A standard component data object. */
 export interface ComponentData<T extends Category = Category>
   extends BaseData<
-    (interaction: T extends "modals" ? ModalInteraction : ComponentInteraction, args: Record<string, string>) => unknown
+    [interaction: T extends "modals" ? ModalInteraction : ComponentInteraction, args: Record<string, string>]
   > {
   /** In the component object, the key of this item is actually the regex that will be parsed, the name param is a human-readable version that's used when logging
    *
@@ -224,4 +222,4 @@ export interface ComponentData<T extends Category = Category>
 type EventType = keyof typeof ApplicationWebhookEventType;
 
 /** A standard event data object. */
-export type EventData<T extends EventType = EventType> = BaseData<(event: Event<T>) => unknown>;
+export type EventData<T extends EventType = EventType> = BaseData<[event: Event<T>]>;

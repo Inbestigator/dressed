@@ -12,7 +12,7 @@ interface ParserItemMessages {
 type ImportedEntry<T extends Record<string, unknown>> = WalkEntry & T;
 
 export function createHandlerParser<
-  T extends BaseData<CallableFunction>,
+  T extends BaseData<unknown[]>,
   Out extends Record<string, unknown> | Record<string, Record<string, unknown>>,
   Exports extends keyof T = "default",
   D = Omit<T, Exports>,
