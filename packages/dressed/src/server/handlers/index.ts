@@ -10,7 +10,7 @@ interface SetupItemMessages<T, P> {
 type FunctionKeys<T> = Required<{ [K in keyof T]: NonNullable<T[K]> extends CallableFunction ? K : never }>[keyof T];
 
 export function createHandlerSetup<
-  ParsedData extends BaseData<CallableFunction>,
+  ParsedData extends BaseData<unknown[]>,
   Data,
   Props extends unknown[] = [Data],
   T extends Record<string, unknown> = Record<string, ParsedData>,

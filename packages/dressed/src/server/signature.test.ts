@@ -9,14 +9,14 @@ const signature =
 
 beforeAll(() => (botEnv.DISCORD_PUBLIC_KEY = publicKey));
 
-test("returns true for a valid signature", () => {
-  expect(verifySignature("test", signature, stamp)).resolves.toBeTrue();
+test("returns true for a valid signature", async () => {
+  await expect(verifySignature("test", signature, stamp)).resolves.toBeTrue();
 });
 
-test("returns false when the request body is modified", () => {
-  expect(verifySignature("different test", signature, stamp)).resolves.toBeFalse();
+test("returns false when the request body is modified", async () => {
+  await expect(verifySignature("different test", signature, stamp)).resolves.toBeFalse();
 });
 
-test("returns false when the timestamp is modified", () => {
-  expect(verifySignature("test", signature, "1")).resolves.toBeFalse();
+test("returns false when the timestamp is modified", async () => {
+  await expect(verifySignature("test", signature, "1")).resolves.toBeFalse();
 });

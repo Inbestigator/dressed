@@ -99,7 +99,7 @@ test("batches like GET requests", async () => {
 
   applyBucketLimit(updateLimit, "batch", 1, 0, 0);
 
-  expect(pending1).resolves.toBeInstanceOf(Response);
+  await expect(pending1).resolves.toBeInstanceOf(Response);
 });
 
 describe("combines like PATCH requests", () => {
@@ -121,8 +121,8 @@ describe("combines like PATCH requests", () => {
 
     applyBucketLimit(updateLimit, "collect", 1, 0, 0);
 
-    expect(pending1).resolves.toBeInstanceOf(Response);
-    expect(pending2).resolves.toBeInstanceOf(Response);
+    await expect(pending1).resolves.toBeInstanceOf(Response);
+    await expect(pending2).resolves.toBeInstanceOf(Response);
   });
   test("JSON", async () => {
     const req1 = new Request("https://api.test/collect", { method: "PATCH", body: JSON.stringify({ a: true }) });
@@ -137,6 +137,6 @@ describe("combines like PATCH requests", () => {
 
     applyBucketLimit(updateLimit, "collect", 1, 0, 0);
 
-    expect(pending1).resolves.toBeInstanceOf(Response);
+    await expect(pending1).resolves.toBeInstanceOf(Response);
   });
 });

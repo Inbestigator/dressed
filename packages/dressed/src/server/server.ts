@@ -1,4 +1,4 @@
-import { createServer as createHttpServer, type Server } from "node:http";
+import type { Server } from "node:http";
 import {
   type APIInteraction,
   type APIWebhookEvent,
@@ -33,7 +33,8 @@ export function createServer(
   const hooks = { ...dressedConfig.hooks, ...config.hooks };
   const port = config.port ?? 3000;
   const endpoint = new URL(config.endpoint ?? "/", `http://localhost:${port}`);
-  const server = createHttpServer(async (req, res) => {
+  // Not a static import, so serverless bots that only use handleRequest never load node:http
+  const server = process.getBuiltinModule("node:http").createServer(async (req, res) => {
     if (new URL(req.url ?? "/", endpoint).pathname !== endpoint.pathname) {
       return res.writeHead(404).end();
     } else if (req.method !== "POST") {
@@ -52,7 +53,10 @@ export function createServer(
     let observeRes: ((r: Response) => void) | undefined;
     hooks.onServerRequest?.(stdReq.clone(), new Promise<Response>((r) => (observeRes = r)));
 
-    const handlerRes = await handleRequest(stdReq, commands, components, events, hooks);
+    const handlerRes = await handleRequest(stdReq, commands, components, events, hooks).catch((error) => {
+      logger.error(error);
+      return new Response(null, { status: 500 });
+    });
 
     observeRes?.(handlerRes.clone());
 
@@ -82,8 +86,8 @@ export async function handleRequest(
   const body = await req.text();
   const verified = await verifySignature(
     body,
-    req.headers.get("x-signature-ed25519") as string,
-    req.headers.get("x-signature-timestamp") as string,
+    req.headers.get("x-signature-ed25519"),
+    req.headers.get("x-signature-timestamp"),
   );
 
   if (!verified) {
@@ -155,16 +159,16 @@ export async function handleEvent(
   events: Events,
   event: APIWebhookEvent,
   hooks: Pick<NonNullable<DressedConfig["hooks"]>, "onBeforeEvent" | "onUnknownEvent"> = dressedConfig.hooks ?? {},
-): Promise<200 | 202 | 404> {
+): Promise<204 | 404> {
   switch (event.type) {
     case ApplicationWebhookType.Ping: {
       logger.succeed("Received ping test");
-      return 200;
+      return 204;
     }
     case ApplicationWebhookType.Event: {
       const runEvent = typeof events === "function" ? events : setupEvents(events);
       await runEvent(event.event, { before: hooks.onBeforeEvent, unknown: hooks.onUnknownEvent }, "default");
-      return 202;
+      return 204;
     }
     default: {
       logger.error(new Error("Received invalid event", { cause: event }));

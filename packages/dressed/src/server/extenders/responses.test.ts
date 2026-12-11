@@ -23,8 +23,8 @@ const methods = baseInteractionMethods({} as APIInteraction);
 for (const [name, variants] of Object.entries(functions) as [keyof BaseInteractionMethods, unknown[][]][]) {
   describe(name, async () => {
     for (let i = 0; i < variants.length; ++i) {
-      test(i.toString(), () => {
-        expect((methods[name] as CallableFunction)(...variants[i], { authorization: "test" })).resolves;
+      test(i.toString(), async () => {
+        await (methods[name] as CallableFunction)(...variants[i], { authorization: "test" });
         expect(methods.history.join()).toIncludeRepeated(name, i + 1);
       });
     }
