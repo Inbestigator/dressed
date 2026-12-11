@@ -19,7 +19,8 @@ export function CommandOption<
   N extends string,
   R extends boolean,
   O extends K extends SubcommandKey ? CommandOptionMap[K]["options"] : never,
-  A extends K extends FocusableKey ? boolean : never = K extends FocusableKey ? false : never,
+  const C extends K extends "String" ? CommandOptionMap[K]["choices"] : never,
+  A extends K extends FocusableKey ? boolean : never,
 >(
   config: Omit<CommandOptionMap[K], "type" | "channel_types"> & {
     type: K;
@@ -28,16 +29,16 @@ export function CommandOption<
   } & (K extends SubcommandKey
       ? { options?: O }
       : K extends FocusableKey
-        ? { autocomplete?: A }
+        ? { autocomplete?: A } & (K extends "String" ? { choices?: C } : object)
         : K extends "Channel"
           ? { channel_types?: Exclude<keyof typeof ChannelType, "DM" | "GroupDM" | "GuildDirectory">[] }
           : object),
-): CommandOptionMap[K] & { name: N; required: R; options: O; autocomplete: A } {
+): CommandOptionMap[K] & { name: N; required: R; options: O; choices: C; autocomplete: A } {
   if (config.type === "Channel" && "channel_types" in config) {
     // @ts-expect-error
     config.channel_types = config.channel_types?.map((t) => (typeof t === "string" ? ChannelType[t] : t));
   }
   return { ...config, type: ApplicationCommandOptionType[config.type] } as unknown as ReturnType<
-    typeof CommandOption<K, N, R, O, A>
+    typeof CommandOption<K, N, R, O, C, A>
   >;
 }
