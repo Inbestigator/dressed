@@ -6,7 +6,9 @@ import {
   type APIComponentInLabel,
   type APIMediaGalleryItem,
   type APIMessageComponent,
+  type APIMessageTopLevelComponent,
   type APIModalComponent,
+  type APIModalInteractionResponseCallbackComponent,
   type APIRadioGroupOption,
   type APISectionAccessoryComponent,
   type APISelectMenuOption,
@@ -58,9 +60,16 @@ export function mergeTextNodes<T>(nodes: Node<T>[]): Node<T>[] {
   return merged;
 }
 
-export type RendererCallback = (components: (APIMessageComponent | APIModalComponent)[]) => unknown;
+export type RenderExclusionOption = "Message" | "Modal" | (APIMessageComponent | APIModalComponent)[];
+export type RendererCallback<T extends RenderExclusionOption> = (
+  components: T extends "Message"
+    ? APIMessageTopLevelComponent[]
+    : T extends "Modal"
+      ? APIModalInteractionResponseCallbackComponent[]
+      : T,
+) => unknown;
 
-export function createRenderer(callback: RendererCallback) {
+export function createRenderer<T extends RenderExclusionOption>(callback: RendererCallback<T>) {
   let prevHash = "";
   const renderer: Renderer = {
     nodes: [],
@@ -69,7 +78,7 @@ export function createRenderer(callback: RendererCallback) {
       const hash = createHash("sha256").update(JSON.stringify(components)).digest("hex");
       if (hash === prevHash) return;
       prevHash = hash;
-      callback?.(components);
+      callback?.(components as Parameters<RendererCallback<T>>[0]);
     },
   };
 
