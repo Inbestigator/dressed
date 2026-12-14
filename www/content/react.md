@@ -66,22 +66,27 @@ const components = (
 
 ## Sending a message
 
-Using JSX in your bot isn't enough to send a message through the main library. You need to use the `render` function, which takes in your components and returns the objects that Discord expects.
+Using JSX in your bot isn't enough to send a message through the main library. You need to use the `render` or `renderFirstPaint` function, which take in your components and output the objects that Discord expects.
 
 ```tsx title="dog.tsx"
-import { render, ... } from "@dressed/react";
+import { renderFirstPaint, ... } from "@dressed/react";
 import { createMessage } from "dressed";
 
 const components = (...);
 
 await createMessage("<channel_id>", {
-  // @ts-expect-error The renderer outputs any type of component, but messages expect only a subset of them
-  components: await new Promise((r) => render(components, r)),
-  flags: 1 << 15, // This tells Discord you're using only components and no content
+  // Since our message isn't reactive, we only need to render it once
+  components: renderFirstPaint<"Message">(components),
+  flags: ["IsComponentsV2"],
 });
 ```
 
-Calling the `render` function every time you want to do anything regarding a message will get tiresome, thankfully `@dressed/react` exports a custom version of `createMessage` and other similar functions. The library automatically applies the `1 << 15` flag for you.
+> [!NOTE]
+> Use the `render` function if you want to update the same interface when the React container reloads (such as when the user increments a counter in the next example), otherwise use `renderFirstPaint` so that the process can exit early.
+>
+> Because the `render` function may reload the interface, it uses a callback system instead of returning the first version.
+
+Calling one of the render functions every time you want to do anything regarding a message will get tiresome, thankfully `@dressed/react` exports a custom version of `createMessage` and other similar functions. The library also automatically applies the `IsComponentsV2` flag for you.
 
 ```tsx title="dog.tsx"
 import { createMessage, ... } from "@dressed/react";

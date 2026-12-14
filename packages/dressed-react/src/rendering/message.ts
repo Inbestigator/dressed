@@ -44,7 +44,7 @@ export function createMessage(
   }
 
   return new Promise<WithContainer<APIMessage>>((resolve) => {
-    const { container } = render(components, async (c) => {
+    const { container } = render<"Message">(components, async (c) => {
       if (c.length === 0) return;
       // @ts-expect-error
       data.components = c;
@@ -75,7 +75,7 @@ export function editMessage(
 ) {
   assignCV2(data);
   return new Promise<WithContainer<APIMessage>>((resolve) => {
-    const { container } = render(components, async (c) => {
+    const { container } = render<"Message">(components, async (c) => {
       if (c.length === 0) return;
       // @ts-expect-error
       data.components = c;

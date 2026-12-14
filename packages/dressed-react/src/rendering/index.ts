@@ -1,7 +1,7 @@
 import { logger } from "dressed/utils";
 import type { ReactNode } from "react";
 import { reconciler } from "../react/reconciler.ts";
-import { createRenderer, type Renderer, type RendererCallback } from "../react/renderer.ts";
+import { createRenderer, type RenderExclusionOption, type Renderer, type RendererCallback } from "../react/renderer.ts";
 
 type OnErrorFn = Parameters<typeof reconciler.createContainer>[6];
 
@@ -11,8 +11,12 @@ type OnErrorFn = Parameters<typeof reconciler.createContainer>[6];
  * @param children The components to render
  * @param callback A function called each time the React process updates the components
  */
-export function render(children: ReactNode, callback: RendererCallback, onError: OnErrorFn = logger.error) {
-  const renderer = createRenderer(callback);
+export function render<T extends RenderExclusionOption = Exclude<RenderExclusionOption, string>>(
+  children: ReactNode,
+  callback: RendererCallback<T>,
+  onError: OnErrorFn = logger.error,
+) {
+  const renderer = createRenderer<T>(callback);
   const container = createContainer(renderer, onError);
 
   if (container !== null) reconciler.updateContainer(children, container);
@@ -25,11 +29,14 @@ export function render(children: ReactNode, callback: RendererCallback, onError:
  * @param children The components to render
  * @returns The rendered tree
  */
-export function renderFirstPaint(children: ReactNode, onError?: OnErrorFn) {
-  let components: Parameters<RendererCallback>[0] = [];
+export function renderFirstPaint<T extends RenderExclusionOption = Exclude<RenderExclusionOption, string>>(
+  children: ReactNode,
+  onError?: OnErrorFn,
+): Parameters<RendererCallback<T>>[0] {
+  let components = [] as unknown as ReturnType<typeof renderFirstPaint<T>>;
   let uncaughtError: Error | undefined;
 
-  const renderer = createRenderer((v) => (components = v));
+  const renderer = createRenderer<T>((v) => (components = v));
   const container = createContainer(renderer, (e, i) => {
     uncaughtError ??= e;
     return onError?.(e, i);
