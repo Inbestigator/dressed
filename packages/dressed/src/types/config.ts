@@ -204,7 +204,7 @@ export interface CommandData extends BaseData<[interaction: CommandInteraction<k
   config?: CommandConfig;
 }
 
-export type Category = "buttons" | "modals" | "selects";
+export type Category = "actions" | "buttons" | "modals" | "selects";
 
 /** A standard component data object. */
 export interface ComponentData<T extends Category = Category>

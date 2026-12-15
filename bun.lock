@@ -26,7 +26,7 @@
       "name": "dressed",
       "version": "2.0.0",
       "dependencies": {
-        "discord-api-types": "^0.38.49",
+        "discord-api-types": "^0.38.64",
         "magic-bytes.js": "^1.12.1",
       },
     },
@@ -43,7 +43,7 @@
         "sade": "^1.8.1",
       },
       "peerDependencies": {
-        "dressed": "^2.0.0-canary.1",
+        "dressed": "^2.0.0",
       },
     },
     "packages/dressed-matcher": {
@@ -56,11 +56,11 @@
       "dependencies": {
         "@types/react": "^19.2.17",
         "@types/react-reconciler": "^0.33.0",
-        "discord-api-types": "^0.38.49",
+        "discord-api-types": "^0.38.64",
         "react-reconciler": "npm:@dressed/react-reconciler",
       },
       "peerDependencies": {
-        "dressed": "^2.0.0-rc.3",
+        "dressed": "^2.0.0",
         "react": "^19.2.7",
       },
     },
@@ -68,10 +68,10 @@
       "name": "@dressed/ws",
       "version": "0.5.0",
       "dependencies": {
-        "discord-api-types": "^0.38.49",
+        "discord-api-types": "^0.38.64",
       },
       "peerDependencies": {
-        "dressed": "^2.0.0-rc.3",
+        "dressed": "^2.0.0",
       },
     },
     "www": {
@@ -544,7 +544,7 @@
 
     "devlop": ["devlop@1.1.0", "", { "dependencies": { "dequal": "^2.0.0" } }, "sha512-RWmIqhcFf1lRYBvNmr7qTNuyCt/7/ns2jbpp1+PalgE/rDQcBT0fioSMUpJ93irlUhC5hrg4cYqe6U+0ImW0rA=="],
 
-    "discord-api-types": ["discord-api-types@0.38.49", "", {}, "sha512-XnqcWmnFZFAE8ZM8SHAw9DIV8D3Or00rMQ8iQLotrEA2PmXhl+ykaf6L6q4l474hrSUH1JaYcv+iOMRWp2p6Tg=="],
+    "discord-api-types": ["discord-api-types@0.38.64", "", {}, "sha512-86cY141WU4rnn8sa0wBrfth/p3k5fIxUSu4qAMD1R0gzDWlBfDGEhxT/mk7x4HXQ0SLSp8qpuYebbP6rUgydGg=="],
 
     "dotenv": ["dotenv@17.4.2", "", {}, "sha512-nI4U3TottKAcAD9LLud4Cb7b2QztQMUEfHbvhTH09bqXTxnSie8WnjPALV/WMCrJZ6UV/qHJ6L03OqO3LcdYZw=="],
 

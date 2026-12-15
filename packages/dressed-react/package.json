@@ -33,7 +33,7 @@
   "dependencies": {
     "@types/react": "^19.2.17",
     "@types/react-reconciler": "^0.33.0",
-    "discord-api-types": "^0.38.49",
+    "discord-api-types": "^0.38.64",
     "react-reconciler": "npm:@dressed/react-reconciler"
   },
   "peerDependencies": {

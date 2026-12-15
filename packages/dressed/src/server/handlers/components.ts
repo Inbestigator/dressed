@@ -12,7 +12,11 @@ type CategoryHandlerSetup = typeof createHandlerSetup<
 
 function getCategory(interaction: Data) {
   if (interaction.type === 5) return "modals";
-  return interaction.data.component_type === 2 ? "buttons" : "selects";
+  return interaction.data.component_type === 2
+    ? "buttons"
+    : interaction.data.component_type === 26
+      ? "actions"
+      : "selects";
 }
 
 /**

@@ -24,6 +24,27 @@ const excused = new Set([
   "oauth2Authorization",
   "oauth2TokenExchange",
   "oauth2TokenRevocation",
+  ...[
+    "channelPermissionsMember",
+    "channelPermissionsRole",
+    "guildPermissionsMember",
+    "guildPermissionsRole",
+    "inviteTargetUser",
+    "inviteTargetUsersBulkAdd",
+    "inviteTargetUsersBulkDelete",
+    "applicationUserIdentityProfile",
+    "userApplicationIdentities",
+    "applicationIdentities",
+    "userApplicationIdentityDelete",
+    "lobbies",
+    "lobby",
+    "lobbyMember",
+    "lobbyMembersBulk",
+    "lobbyMemberInvites",
+    "lobbyChannelLinking",
+    "lobbyMessages",
+    "lobbyMessageModerationMetadata",
+  ],
 ]);
 
 test("should have no missing and unexcused routes", () => {

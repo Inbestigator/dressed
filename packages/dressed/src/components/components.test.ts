@@ -2,12 +2,14 @@ import { expect, test } from "bun:test";
 import { ActionRow } from "./action-row.ts";
 import { Button } from "./button.ts";
 import { Checkbox, CheckboxGroup } from "./checkbox.ts";
+import { ColorPicker } from "./color-picker.ts";
 import { CommandOption } from "./command-option.ts";
 import { Container } from "./container.ts";
 import { File } from "./file.ts";
 import { FileUpload } from "./file-upload.ts";
 import { Label } from "./label.ts";
 import { MediaGallery, MediaGalleryItem } from "./media-gallery.ts";
+import { MenuActionItem, OverflowMenu } from "./overflow-menu.ts";
 import { RadioGroup, RadioGroupOption } from "./radio-group.ts";
 import { Section } from "./section.ts";
 import { SelectMenu, SelectMenuOption } from "./select-menu.ts";
@@ -199,4 +201,21 @@ test("Checkbox group component", () => {
 
 test("Checkbox component", () => {
   expect(Checkbox({ custom_id: "subscribe" })).toMatchSnapshot();
+});
+
+test("Overflow menu component", () => {
+  expect(
+    OverflowMenu(
+      [
+        "Manage",
+        MenuActionItem({ custom_id: "edit", label: "Edit" }),
+        MenuActionItem({ custom_id: "delete", label: "Delete", style: "Danger" }),
+      ],
+      [MenuActionItem({ url: "https://discord.com/developers/docs", label: "Learn More" })],
+    ),
+  ).toMatchSnapshot();
+});
+
+test("Color picker component", () => {
+  expect(ColorPicker({ custom_id: "accent_color", default: 0x5865f2 })).toMatchSnapshot();
 });

@@ -125,7 +125,7 @@ export function parseNode(node: ComponentNode | TextNode): APIMessageComponent |
     case ComponentType.CheckboxGroup:
       return parseCheckboxGroup(node.props, node.children as Node<APICheckboxGroupOption>[]);
     default: {
-      throw new Error(`Unknown node type: ${(node.props as { type: string }).type}`);
+      throw new Error(`Unknown node type: ${(node.props as unknown as { type: string }).type}`);
     }
   }
 }
