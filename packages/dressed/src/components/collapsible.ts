@@ -59,7 +59,7 @@ export function CollapsibleItem(
     | [components: APIComponentInCollapsibleItem[], config: Omit<APICollapsibleItem, "label" | "components">]
     | APIComponentInCollapsibleItem[]
 ) {
-  if (!Array.isArray(args[0]) && args.length === 2) {
+  if (Array.isArray(args[0]) && args.length === 2) {
     const [components, config] = args as [
       APIComponentInCollapsibleItem[],
       Omit<APICollapsibleItem, "label" | "components">,

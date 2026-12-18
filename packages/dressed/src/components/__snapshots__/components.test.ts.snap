@@ -299,6 +299,36 @@ exports[`Checkbox component 1`] = `
 }
 `;
 
+exports[`Collapsible component 1`] = `
+{
+  "items": [
+    {
+      "components": [
+        {
+          "content": "**👤 Bort:** a hoarder type hero - collects trash from the battlefield turning it into ammo",
+          "type": 10,
+        },
+      ],
+      "expanded": true,
+      "label": "New Content!",
+    },
+    {
+      "components": [
+        {
+          "content": 
+"- Cows can't stack anymore
+- Fixed archer's speed bug"
+,
+          "type": 10,
+        },
+      ],
+      "label": "Fixes",
+    },
+  ],
+  "type": 24,
+}
+`;
+
 exports[`Overflow menu component 1`] = `
 {
   "groups": [
@@ -339,39 +369,5 @@ exports[`Color picker component 1`] = `
   "custom_id": "accent_color",
   "default": 5793266,
   "type": 28,
-}
-`;
-
-exports[`Collapsible component 1`] = `
-{
-  "items": [
-    {
-      "components": [
-        [
-          {
-            "content": "**👤 Bort:** a hoarder type hero - collects trash from the battlefield turning it into ammo",
-            "type": 10,
-          },
-        ],
-        {
-          "expanded": true,
-        },
-      ],
-      "label": "New Content!",
-    },
-    {
-      "components": [
-        {
-          "content": 
-"- Cows can't stack anymore
-- Fixed archer's speed bug"
-,
-          "type": 10,
-        },
-      ],
-      "label": "Fixes",
-    },
-  ],
-  "type": 24,
 }
 `;
