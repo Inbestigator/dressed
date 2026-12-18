@@ -1,4 +1,4 @@
-import { type APIThumbnailComponent, ComponentType } from "discord-api-types/v10";
+import { type APIThumbnailComponent, ComponentType, ThumbnailSize } from "discord-api-types/v10";
 import { Section } from "./section.ts";
 
 /**
@@ -18,7 +18,13 @@ import { Section } from "./section.ts";
  */
 export function Thumbnail(
   media: APIThumbnailComponent["media"] | string,
-  config?: Omit<APIThumbnailComponent, "media" | "type">,
+  config: Omit<APIThumbnailComponent, "media" | "size" | "type"> & { size?: keyof typeof ThumbnailSize } = {},
 ): APIThumbnailComponent {
-  return { ...config, media: typeof media === "string" ? { url: media } : media, type: ComponentType.Thumbnail };
+  const { size, ...rest } = config;
+  return {
+    ...rest,
+    media: typeof media === "string" ? { url: media } : media,
+    ...(size ? { size: ThumbnailSize[size] } : {}),
+    type: ComponentType.Thumbnail,
+  };
 }
