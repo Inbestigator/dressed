@@ -1,8 +1,11 @@
-import type { APIThumbnailComponent } from "discord-api-types/v10";
+import type { APIThumbnailComponent, ThumbnailSize } from "discord-api-types/v10";
 import { Thumbnail as DressedComponent } from "dressed";
 import { createElement, type ReactElement } from "react";
 
-type ThumbnailProps = Parameters<typeof DressedComponent>[1] & { media: APIThumbnailComponent["media"] | string };
+interface ThumbnailProps extends Omit<APIThumbnailComponent, "media" | "size" | "type"> {
+  media: APIThumbnailComponent["media"] | string;
+  size?: keyof typeof ThumbnailSize;
+}
 
 export function Thumbnail({ media, ...rest }: ThumbnailProps): ReactElement<APIThumbnailComponent> {
   const props = DressedComponent(media, rest);
