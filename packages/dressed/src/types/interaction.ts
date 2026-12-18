@@ -3,6 +3,7 @@ import type {
   APIApplicationCommandBasicOption,
   APIApplicationCommandInteraction,
   APIApplicationCommandOption,
+  APIApplicationCommandOptionChoice,
   APIApplicationCommandSubcommandOption,
   APIAttachment,
   APIChatInputApplicationCommandInteraction,
@@ -65,7 +66,7 @@ type OptionValue<P extends APIApplicationCommandOption, R = true> = [
     /** Subcommand group subcommand selected by the user */
     subcommands: MapOptions<P extends { options: APIApplicationCommandSubcommandOption[] } ? P["options"] : [], R>;
   },
-  string,
+  P extends { choices: APIApplicationCommandOptionChoice[] } ? P["choices"][number]["value"] : string,
   number,
   boolean,
   APIUser,
