@@ -2,6 +2,7 @@ import { expect, test } from "bun:test";
 import { ActionRow } from "./action-row.ts";
 import { Button } from "./button.ts";
 import { Checkbox, CheckboxGroup } from "./checkbox.ts";
+import { Collapsible, CollapsibleItem } from "./collapsible.ts";
 import { ColorPicker } from "./color-picker.ts";
 import { CommandOption } from "./command-option.ts";
 import { Container } from "./container.ts";
@@ -201,6 +202,19 @@ test("Checkbox group component", () => {
 
 test("Checkbox component", () => {
   expect(Checkbox({ custom_id: "subscribe" })).toMatchSnapshot();
+});
+
+test("Collapsible component", () => {
+  expect(
+    Collapsible(
+      CollapsibleItem(
+        "New Content!",
+        [TextDisplay("**👤 Bort:** a hoarder type hero - collects trash from the battlefield turning it into ammo")],
+        { expanded: true },
+      ),
+      CollapsibleItem("Fixes", TextDisplay("- Cows can't stack anymore\n- Fixed archer's speed bug")),
+    ),
+  ).toMatchSnapshot();
 });
 
 test("Overflow menu component", () => {

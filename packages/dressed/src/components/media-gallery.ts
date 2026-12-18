@@ -4,7 +4,7 @@ import { Thumbnail } from "./thumbnail.ts";
 /**
  * A top-level content component that allows you to display 1-10 media attachments in an organized gallery format.
  * @param items 1 to 10 {@link MediaGalleryItem}s
- * @important In order to use this component, you must add the `MessageFlags.IsComponentsV2` flag to your message.
+ * @important In order to use this component, you must add the `IsComponentsV2` flag to your message.
  * @example
  * MediaGallery(
  *   MediaGalleryItem("https://livevideofeedconvertedtoimage/webcam1.webp", {

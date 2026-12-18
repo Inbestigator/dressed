@@ -341,3 +341,37 @@ exports[`Color picker component 1`] = `
   "type": 28,
 }
 `;
+
+exports[`Collapsible component 1`] = `
+{
+  "items": [
+    {
+      "components": [
+        [
+          {
+            "content": "**👤 Bort:** a hoarder type hero - collects trash from the battlefield turning it into ammo",
+            "type": 10,
+          },
+        ],
+        {
+          "expanded": true,
+        },
+      ],
+      "label": "New Content!",
+    },
+    {
+      "components": [
+        {
+          "content": 
+"- Cows can't stack anymore
+- Fixed archer's speed bug"
+,
+          "type": 10,
+        },
+      ],
+      "label": "Fixes",
+    },
+  ],
+  "type": 24,
+}
+`;
