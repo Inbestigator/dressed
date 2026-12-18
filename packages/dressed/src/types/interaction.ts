@@ -191,19 +191,20 @@ interface ResolvedSelectValues {
 /**
  * A message component interaction, includes methods for responding to the interaction.
  */
-export type ComponentInteraction<T extends "Button" | keyof ResolvedSelectValues | undefined = undefined> =
-  APIMessageComponentInteraction &
-    Omit<BaseInteractionMethods, "sendChoices"> & {
-      data: { component_type: T extends string ? (typeof ComponentType)[T] : unknown };
-    } & (T extends keyof ResolvedSelectValues | undefined
-      ? {
-          /**
-           * Resolved values from the user's selections
-           * @warn Only available on select menus
-           */
-          values: ResolvedSelectValues[T extends keyof ResolvedSelectValues ? T : keyof ResolvedSelectValues];
-        }
-      : unknown);
+export type ComponentInteraction<
+  T extends "Button" | keyof ResolvedSelectValues | "MenuActionItem" | undefined = undefined,
+> = APIMessageComponentInteraction &
+  Omit<BaseInteractionMethods, "sendChoices"> & {
+    data: { component_type: T extends string ? (typeof ComponentType)[T] : unknown };
+  } & (T extends keyof ResolvedSelectValues | undefined
+    ? {
+        /**
+         * Resolved values from the user's selections
+         * @warn Only available on select menus
+         */
+        values: ResolvedSelectValues[T extends keyof ResolvedSelectValues ? T : keyof ResolvedSelectValues];
+      }
+    : unknown);
 
 /**
  * A modal submit interaction, includes methods for responding to the interaction.

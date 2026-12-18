@@ -33,7 +33,7 @@
     "test": "bun test"
   },
   "dependencies": {
-    "discord-api-types": "^0.38.49",
+    "discord-api-types": "^0.38.64",
     "magic-bytes.js": "^1.12.1"
   }
 }

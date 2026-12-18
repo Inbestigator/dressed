@@ -23,12 +23,12 @@ import { type APIComponentInContainer, type APIContainerComponent, ComponentType
  * )
  * @see https://discord.com/developers/docs/components/reference#container
  */
-export function Container(...components: APIComponentInContainer[]): APIContainerComponent;
-
 export function Container(
   components: APIComponentInContainer[],
   config: Omit<APIContainerComponent, "components" | "type">,
 ): APIContainerComponent;
+
+export function Container(...components: APIComponentInContainer[]): APIContainerComponent;
 
 export function Container(
   ...args: [APIComponentInContainer[], Omit<APIContainerComponent, "components" | "type">] | APIComponentInContainer[]

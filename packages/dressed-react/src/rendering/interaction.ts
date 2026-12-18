@@ -58,6 +58,7 @@ export type ComponentInteraction<
     | "RoleSelect"
     | "MentionableSelect"
     | "ChannelSelect"
+    | "MenuActionItem"
     | undefined = undefined,
 > = ReactivatedInteraction<DressedComponentInteraction<T>>;
 export type ModalInteraction = ReactivatedInteraction<DressedModalInteraction>;

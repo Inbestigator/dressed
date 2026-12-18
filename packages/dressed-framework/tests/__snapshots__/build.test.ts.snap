@@ -12,6 +12,14 @@ exports[`Build bot 1`] = `
     },
   },
   "components": {
+    "actions": {
+      "^delete_(?<arg>.+?)$": {
+        "default": [Function: AsyncFunction],
+        "name": "delete",
+        "path": "tests/src/components/actions/delete.ts",
+        "score": 0.5833333333333334,
+      },
+    },
     "buttons": {
       "^button_(?<arg>.+?)$": {
         "default": [Function: AsyncFunction],
@@ -37,7 +45,7 @@ exports[`Build bot 1`] = `
   "configPath": undefined,
   "events": {
     "APPLICATION_AUTHORIZED": {
-      "default": [Function: u],
+      "default": [Function: b],
       "name": "ApplicationAuthorized",
       "path": "tests/src/events/ApplicationAuthorized.ts",
     },

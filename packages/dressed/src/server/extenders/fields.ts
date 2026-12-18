@@ -30,6 +30,8 @@ export interface FieldValueGetters<R extends boolean> {
   checkboxGroup: () => string[];
   /** Return the checkbox's value as a boolean - Component type must be a checkbox */
   checkbox: () => boolean;
+  /** Return the color picker's value as a 24-bit RGB integer - Component type must be a color picker */
+  colorPicker: () => Requirable<R, number, null>;
 }
 
 const blurbify = (t: ComponentType) =>
@@ -54,7 +56,8 @@ export function getField<R extends boolean>(
     if (
       component.type === ComponentType.TextInput ||
       component.type === ComponentType.RadioGroup ||
-      component.type === ComponentType.Checkbox
+      component.type === ComponentType.Checkbox ||
+      component.type === ComponentType.ColorPicker
     ) {
       return component.value;
     } else {
@@ -96,5 +99,6 @@ export function getField<R extends boolean>(
     radioGroup: returnValue(ComponentType.RadioGroup),
     checkboxGroup: returnValue(ComponentType.CheckboxGroup),
     checkbox: returnValue(ComponentType.Checkbox),
+    colorPicker: returnValue(ComponentType.ColorPicker),
   } as ReturnType<typeof getField<R>>;
 }

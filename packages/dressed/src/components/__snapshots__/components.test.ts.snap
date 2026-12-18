@@ -298,3 +298,46 @@ exports[`Checkbox component 1`] = `
   "type": 23,
 }
 `;
+
+exports[`Overflow menu component 1`] = `
+{
+  "groups": [
+    {
+      "components": [
+        {
+          "custom_id": "edit",
+          "label": "Edit",
+          "style": 1,
+          "type": 26,
+        },
+        {
+          "custom_id": "delete",
+          "label": "Delete",
+          "style": 2,
+          "type": 26,
+        },
+      ],
+      "label": "Manage",
+    },
+    {
+      "components": [
+        {
+          "label": "Learn More",
+          "style": 3,
+          "type": 26,
+          "url": "https://discord.com/developers/docs",
+        },
+      ],
+    },
+  ],
+  "type": 25,
+}
+`;
+
+exports[`Color picker component 1`] = `
+{
+  "custom_id": "accent_color",
+  "default": 5793266,
+  "type": 28,
+}
+`;

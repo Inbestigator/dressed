@@ -41,7 +41,7 @@ export const parseComponents: ReturnType<typeof createHandlerParser<Data, Out, "
     desiredExports: ["default"],
   });
 
-const validComponentCategories = new Set(["buttons", "modals", "selects"] as const);
+const validComponentCategories = new Set(["actions", "buttons", "modals", "selects"] as const);
 
 function getCategory(path: string, base: string) {
   const relativePath = relative(base, path);

@@ -31,7 +31,7 @@
     "dry-publish": "bun publish --dry-run"
   },
   "dependencies": {
-    "discord-api-types": "^0.38.49"
+    "discord-api-types": "^0.38.64"
   },
   "peerDependencies": {
     "dressed": "^2.0.0"

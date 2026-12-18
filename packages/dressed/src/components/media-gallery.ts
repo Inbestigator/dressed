@@ -3,7 +3,7 @@ import { Thumbnail } from "./thumbnail.ts";
 
 /**
  * A top-level content component that allows you to display 1-10 media attachments in an organized gallery format.
- * @param items 1 to 10 media gallery items
+ * @param items 1 to 10 {@link MediaGalleryItem}s
  * @important In order to use this component, you must add the `MessageFlags.IsComponentsV2` flag to your message.
  * @example
  * MediaGallery(
@@ -39,7 +39,7 @@ export function MediaGallery(
 }
 
 /**
- * An item to be used in a media gallery
+ * An item to be used in a {@link MediaGallery}
  */
 export function MediaGalleryItem(...config: Parameters<typeof Thumbnail>): APIMediaGalleryItem {
   const { type, id, ...item } = Thumbnail(...config);
