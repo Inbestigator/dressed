@@ -1,3 +1,4 @@
+import { ComponentType, InteractionType } from "discord-api-types/v10";
 import type { Category, ComponentData } from "../../types/config.ts";
 import type { ComponentInteraction, ModalInteraction } from "../../types/interaction.ts";
 import { createHandlerSetup } from "./index.ts";
@@ -11,12 +12,15 @@ type CategoryHandlerSetup = typeof createHandlerSetup<
 >;
 
 function getCategory(interaction: Data) {
-  if (interaction.type === 5) return "modals";
-  return interaction.data.component_type === 2
-    ? "buttons"
-    : interaction.data.component_type === 26
-      ? "actions"
-      : "selects";
+  if (interaction.type === InteractionType.ModalSubmit) return "modals";
+  switch (interaction.data.component_type) {
+    case ComponentType.Button:
+      return "buttons";
+    case ComponentType.MenuActionItem:
+      return "actions";
+    default:
+      return "selects";
+  }
 }
 
 /**
