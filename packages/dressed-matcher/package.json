@@ -22,7 +22,7 @@
     "dist"
   ],
   "scripts": {
-    "check-types": "tsc --noEmit",
+    "check-types": "bun check",
     "dist": "rm -fr dist && tsc",
     "dry-publish": "bun publish --dry-run",
     "test": "bun test"

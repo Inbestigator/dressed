@@ -27,7 +27,7 @@
     "dist"
   ],
   "scripts": {
-    "check-types": "tsc --noEmit",
+    "check-types": "bun check",
     "dist": "rm -fr dist && bun --bun ./src/resources/make && tsc",
     "dry-publish": "bun publish --dry-run && bunx --bun jsr publish --dry-run --allow-dirty",
     "test": "bun test"
