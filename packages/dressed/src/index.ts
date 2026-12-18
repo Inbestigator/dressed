@@ -2,6 +2,7 @@
 export * from "./components/action-row.ts";
 export * from "./components/button.ts";
 export * from "./components/checkbox.ts";
+export * from "./components/collapsible.ts";
 export * from "./components/color-picker.ts";
 export * from "./components/command-option.ts";
 export * from "./components/container.ts";

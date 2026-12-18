@@ -10,7 +10,7 @@ import { TextDisplay } from "./text-display.ts";
  * A top-level layout component that allows you to contextually associate content with an accessory component.
  * @param components One to three text components
  * @param accessory A thumbnail or a button component, with a future possibility of adding more compatible components
- * @important In order to use this component, you must add the `MessageFlags.IsComponentsV2` flag to your message.
+ * @important In order to use this component, you must add the `IsComponentsV2` flag to your message.
  * @example
  * Section(
  *   [

@@ -12,7 +12,7 @@ type Group = APIOverflowMenuGroup | APIMenuActionItemComponent[];
 
 /**
  * An interactive component that displays grouped {@link MenuActionItem}s.
- * @param groups Groups of menu action items; max 8
+ * @param groups {@link OverflowMenuGroup}s; max 8
  * @example
  * ActionRow(
  *   OverflowMenu(
@@ -52,7 +52,9 @@ interface MenuActionItemWithCustomId extends Omit<APIMenuActionItemComponentWith
 }
 
 /**
- * A group of {@link MenuActionItem}s in an {@link OverflowMenu}.
+ * A group of {@link MenuActionItem}s to be used in an {@link OverflowMenu}.
+ * @param label Header text displayed above the group; 1-80 characters
+ * @param components 1 to 8 {@link MenuActionItem}
  */
 export function OverflowMenuGroup(label: string, ...components: APIMenuActionItemComponent[]): APIOverflowMenuGroup;
 

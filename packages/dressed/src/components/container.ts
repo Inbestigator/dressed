@@ -1,10 +1,10 @@
 import { type APIComponentInContainer, type APIContainerComponent, ComponentType } from "discord-api-types/v10";
 
 /**
- * Container that visually groups a set of components.
+ * A top-level layout component that visually groups a set of components.
  * Containers offer the ability to visually encapsulate a collection of components and have an optional customizable accent color bar.
  * @param components Child components that are encapsulated within the Container
- * @important In order to use this component, you must add the `MessageFlags.IsComponentsV2` flag to your message.
+ * @important In order to use this component, you must add the `IsComponentsV2` flag to your message.
  * @example
  * Container(TextDisplay("I'm contained!"), File("attachment://Archive.zip"))
  * @example
