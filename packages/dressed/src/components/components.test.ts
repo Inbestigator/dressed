@@ -9,7 +9,7 @@ import { File } from "./file.ts";
 import { FileUpload } from "./file-upload.ts";
 import { Label } from "./label.ts";
 import { MediaGallery, MediaGalleryItem } from "./media-gallery.ts";
-import { MenuActionItem, OverflowMenu } from "./overflow-menu.ts";
+import { MenuActionItem, OverflowMenu, OverflowMenuGroup } from "./overflow-menu.ts";
 import { RadioGroup, RadioGroupOption } from "./radio-group.ts";
 import { Section } from "./section.ts";
 import { SelectMenu, SelectMenuOption } from "./select-menu.ts";
@@ -206,11 +206,11 @@ test("Checkbox component", () => {
 test("Overflow menu component", () => {
   expect(
     OverflowMenu(
-      [
+      OverflowMenuGroup(
         "Manage",
         MenuActionItem({ custom_id: "edit", label: "Edit" }),
         MenuActionItem({ custom_id: "delete", label: "Delete", style: "Danger" }),
-      ],
+      ),
       [MenuActionItem({ url: "https://discord.com/developers/docs", label: "Learn More" })],
     ),
   ).toMatchSnapshot();

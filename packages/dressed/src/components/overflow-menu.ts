@@ -8,7 +8,7 @@ import {
   MenuActionItemStyle,
 } from "discord-api-types/v10";
 
-type Group = [string, ...APIMenuActionItemComponent[]] | APIMenuActionItemComponent[];
+type Group = APIOverflowMenuGroup | APIMenuActionItemComponent[];
 
 /**
  * An interactive component that displays grouped {@link MenuActionItem}s.
@@ -16,11 +16,11 @@ type Group = [string, ...APIMenuActionItemComponent[]] | APIMenuActionItemCompon
  * @example
  * ActionRow(
  *   OverflowMenu(
- *     [
+ *     OverflowMenuGroup(
  *       "Manage",
  *       MenuActionItem({ custom_id: "edit", label: "Edit" }),
  *       MenuActionItem({ custom_id: "delete", label: "Delete", style: "Danger" }),
- *     ],
+ *     ),
  *     [MenuActionItem({ url: "https://discord.com/developers/docs", label: "Learn More" })],
  *   ),
  * )
@@ -45,11 +45,23 @@ export function OverflowMenu(
   }
 }
 
-const transformGroup = (g: Group) =>
-  (typeof g[0] === "string" ? { label: g[0], components: g.slice(1) } : { components: g }) as APIOverflowMenuGroup;
+const transformGroup = (g: Group) => (Array.isArray(g) ? { components: g } : g);
 
 interface MenuActionItemWithCustomId extends Omit<APIMenuActionItemComponentWithCustomId, "type" | "style"> {
   style?: keyof typeof MenuActionItemStyle;
+}
+
+/**
+ * A group of {@link MenuActionItem}s in an {@link OverflowMenu}.
+ */
+export function OverflowMenuGroup(label: string, ...components: APIMenuActionItemComponent[]): APIOverflowMenuGroup;
+
+export function OverflowMenuGroup(...components: APIMenuActionItemComponent[]): APIOverflowMenuGroup;
+
+export function OverflowMenuGroup(...args: [string, ...APIMenuActionItemComponent[]] | APIMenuActionItemComponent[]) {
+  return (
+    typeof args[0] === "string" ? { label: args[0], components: args.slice(1) } : { components: args }
+  ) as APIOverflowMenuGroup;
 }
 
 /**
