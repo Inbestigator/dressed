@@ -1,6 +1,8 @@
 import { createHash } from "node:crypto";
 import {
+  type APIActionRowComponent,
   type APICheckboxGroupOption,
+  type APICollapsibleItem,
   type APIComponentInActionRow,
   type APIComponentInContainer,
   type APIComponentInLabel,
@@ -9,6 +11,7 @@ import {
   type APIMessageTopLevelComponent,
   type APIModalComponent,
   type APIModalInteractionResponseCallbackComponent,
+  type APIOverflowMenuGroup,
   type APIRadioGroupOption,
   type APISectionAccessoryComponent,
   type APISelectMenuOption,
@@ -16,12 +19,15 @@ import {
   ComponentType,
 } from "discord-api-types/v10";
 import { TextDisplay } from "dressed";
+import type { ReactElement } from "react";
 import { parseActionRow } from "../components/action-row.ts";
 import { parseButton } from "../components/button.ts";
 import { parseCheckboxGroup } from "../components/checkbox.ts";
+import { parseCollapsible } from "../components/collapsible.ts";
 import { parseContainer } from "../components/container.ts";
 import { parseLabel } from "../components/label.ts";
 import { parseMediaGallery } from "../components/media-gallery.ts";
+import { parseMenuActionItem, parseOverflowMenu } from "../components/overflow-menu.ts";
 import { parseRadioGroup } from "../components/radio-group.ts";
 import { parseSection } from "../components/section.ts";
 import { parseSelectMenu } from "../components/select-menu.ts";
@@ -60,13 +66,18 @@ export function mergeTextNodes<T>(nodes: Node<T>[]): Node<T>[] {
   return merged;
 }
 
-export type RenderExclusionOption = "Message" | "Modal" | (APIMessageComponent | APIModalComponent)[];
+type ComponentFn<T = unknown> = (...p: never[]) => ReactElement<T>;
+type ResolveComponent<T> = T extends ComponentFn<infer C> ? C : T;
+
+export type RenderExclusionOption = "Message" | "Modal" | (APIMessageComponent | APIModalComponent | ComponentFn)[];
 export type RendererCallback<T extends RenderExclusionOption> = (
   components: T extends "Message"
     ? APIMessageTopLevelComponent[]
     : T extends "Modal"
       ? APIModalInteractionResponseCallbackComponent[]
-      : T,
+      : T extends readonly unknown[]
+        ? { [K in keyof T]: ResolveComponent<T[K]> }
+        : T,
 ) => unknown;
 
 export function createRenderer<T extends RenderExclusionOption>(callback: RendererCallback<T>) {
@@ -106,6 +117,7 @@ export function parseNode(node: ComponentNode | TextNode): APIMessageComponent |
     case ComponentType.Separator:
     case ComponentType.FileUpload:
     case ComponentType.Checkbox:
+    case ComponentType.ColorPicker:
       return node.props;
     case ComponentType.Section:
       return parseSection(
@@ -124,6 +136,12 @@ export function parseNode(node: ComponentNode | TextNode): APIMessageComponent |
       return parseRadioGroup(node.props, node.children as Node<APIRadioGroupOption>[]);
     case ComponentType.CheckboxGroup:
       return parseCheckboxGroup(node.props, node.children as Node<APICheckboxGroupOption>[]);
+    case ComponentType.OverflowMenu:
+      return parseOverflowMenu(node.props, node.children as Node<APIOverflowMenuGroup>[]);
+    case ComponentType.Collapsible:
+      return parseCollapsible(node.props, node.children as Node<APICollapsibleItem>[]);
+    case ComponentType.MenuActionItem:
+      return parseMenuActionItem(node.id, node.props);
     default: {
       throw new Error(`Unknown node type: ${(node.props as unknown as { type: string }).type}`);
     }

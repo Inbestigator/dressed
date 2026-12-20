@@ -48,7 +48,7 @@ export function OverflowMenu(
 const transformGroup = (g: Group) => (Array.isArray(g) ? { components: g } : g);
 
 interface MenuActionItemWithCustomId extends Omit<APIMenuActionItemComponentWithCustomId, "type" | "style"> {
-  style?: keyof typeof MenuActionItemStyle;
+  style?: Exclude<keyof typeof MenuActionItemStyle, "Link">;
 }
 
 /**
