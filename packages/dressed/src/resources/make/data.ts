@@ -6,8 +6,8 @@ export default routes as Record<
     params: `${"data" | "params" | `url.${string}` | `var.${string}`}${"?" | ""}`[];
     overrides?: {
       apiRoute?: string;
-      dangerousExtraLogic?: string;
-      dangerousReturnLogic?: string;
+      dangerousExtraLogic?: string | string[];
+      dangerousReturnLogic?: string | string[];
       dataKey?: string;
       dataType?: string;
       fetchOptions?: Record<string, unknown>;

@@ -18,16 +18,16 @@ import {
           return [
             params.some((p) => p.startsWith("data")) &&
             (!overrides?.dataType || overrides.dataType.includes(defaultDataType))
-              ? `type ${defaultDataType}`
+              ? defaultDataType
               : undefined,
             params.some((p) => p.startsWith("params")) &&
             (!overrides?.paramsType || overrides.paramsType.includes(defaultParamsType))
-              ? `type ${defaultParamsType}`
+              ? defaultParamsType
               : undefined,
-            params.some((p) => p.startsWith("url.") && !p.includes("<")) ? "type Snowflake" : undefined,
+            params.some((p) => p.startsWith("url.") && !p.includes("<")) ? "Snowflake" : undefined,
             !flags?.includes("returnVoid") &&
             (!overrides?.returnType || overrides.returnType.includes(defaultReturnType))
-              ? `type ${defaultReturnType}`
+              ? defaultReturnType
               : undefined,
             overrides?.imports,
           ];
@@ -95,6 +95,8 @@ ${Object.entries(routeDefinitions)
       const fileValue = flags?.includes("singlefile")
         ? `data${messageKey}${fileKey} ? [{ ...data${messageKey}${fileKey}, key: "${fileKey.slice(1)}" }] : undefined`
         : `data${messageKey}${fileKey}`;
+      if (Array.isArray(dangerousExtraLogic)) dangerousExtraLogic = dangerousExtraLogic.join("\n");
+      if (Array.isArray(dangerousReturnLogic)) dangerousReturnLogic = dangerousReturnLogic.join("\n");
       return (() =>
         `
 /**

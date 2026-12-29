@@ -21,7 +21,7 @@ function normalizeData(config: CommandConfig) {
   }
   if (Array.isArray(config.default_member_permissions)) {
     config.default_member_permissions = config.default_member_permissions
-      .reduce((p, k) => p | PermissionFlagsBits[k], BigInt(0))
+      .reduce((p, f) => p | PermissionFlagsBits[f], BigInt(0))
       .toString();
   }
   if (config.contexts) {
