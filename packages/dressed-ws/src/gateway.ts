@@ -197,17 +197,17 @@ export function createConnection(
 
         connection.shards.numShards = newShardCount;
 
-        const newWorkers = Math.ceil(newShardCount / shardsPerWorker);
-        while (newWorkers < workers.length) workers.pop()?.terminate();
-
         for (let i = 0; i < prevShardCount; ++i) {
-          const worker = workers[Math.floor(i / prevShardCount)];
+          const worker = workers[Math.floor(i / shardsPerWorker)];
           if (!worker) continue;
           worker.postMessage({
             type: "removeShard",
             shardId: `${i},${prevShardCount}`,
           });
         }
+
+        const newWorkers = Math.ceil(newShardCount / shardsPerWorker);
+        while (newWorkers < workers.length) workers.pop()?.terminate();
 
         connection.shards.isResharding = false;
       },
