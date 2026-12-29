@@ -1,6 +1,5 @@
 import { createHash } from "node:crypto";
 import {
-  type APIActionRowComponent,
   type APICheckboxGroupOption,
   type APICollapsibleItem,
   type APIComponentInActionRow,
