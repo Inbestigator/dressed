@@ -113,7 +113,7 @@ async function fetchMissingVars() {
       appendFileSync(".env", `\n${envLines.join("\n")}`);
     }
   } catch (e) {
-    logger.error(new Error("Failed to fetch missing variables", { cause: e }));
+    logger.warn(new Error("Failed to fetch missing variables", { cause: e }));
   }
 }
 

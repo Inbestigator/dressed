@@ -282,8 +282,17 @@
       }
     },
     "PutAPIChannelPermission": {
-      "params": ["url.channelId", "url.overwriteId"],
-      "overrides": { "name": "modifyChannelPermissions" },
+      "params": ["url.channelId", "url.overwriteId", "data"],
+      "overrides": {
+        "name": "modifyChannelPermissions",
+        "dataType": "{allow?:(keyof typeof PermissionFlagsBits)[]|string|null,deny?:(keyof typeof PermissionFlagsBits)[]|string|null,type:keyof typeof OverwriteType|OverwriteType}",
+        "dangerousExtraLogic": [
+          "if(Array.isArray(data.allow))data.allow=data.allow.reduce((p,f)=>p|PermissionFlagsBits[f],BigInt(0)).toString();",
+          "if(Array.isArray(data.deny))data.deny=data.deny.reduce((p,f)=>p|PermissionFlagsBits[f],BigInt(0)).toString();",
+          "if(typeof data.type===\"string\")data.type=OverwriteType[data.type];"
+        ],
+        "imports": ["OverwriteType", "PermissionFlagsBits"]
+      },
       "flags": ["returnVoid"],
       "docs": {
         "description": "Edit the channel permission overwrites for a user or role in a channel.",
@@ -344,7 +353,7 @@
       }
     },
     "PutAPIChannelRecipient": {
-      "params": ["url.channelId", "url.userId"],
+      "params": ["url.channelId", "url.userId", "data"],
       "overrides": { "name": "addGDMMember" },
       "flags": ["returnVoid"],
       "docs": {
@@ -366,8 +375,8 @@
       "overrides": {
         "apiRoute": "threads",
         "dataType": "Omit<RESTPostAPIChannelThreadsJSONBody, \"type\"> & { type?: \"Public\" | \"Private\" | \"Announcement\" | ThreadChannelType; }",
-        "dangerousExtraLogic": "if (typeof data.type === \"string\") data.type = ChannelType[`${data.type}Thread`];",
-        "imports": ["ChannelType", "type ThreadChannelType"]
+        "dangerousExtraLogic": "if(typeof data.type===\"string\")data.type=ChannelType[`${data.type}Thread`];",
+        "imports": ["ChannelType", "ThreadChannelType"]
       },
       "docs": {
         "description": "Creates a new thread, include a message ID to start the thread from an existing message.",
@@ -384,7 +393,7 @@
       "overrides": {
         "apiRoute": "threads",
         "dataType": "Omit<RESTPostAPIGuildForumThreadsJSONBody, \"message\"> & { message: string | (RESTPostAPIGuildForumThreadsJSONBody[\"message\"] & { files?: RawFile[] }) }",
-        "imports": ["type APIThreadChannel", "type APIMessage"],
+        "imports": ["APIThreadChannel", "APIMessage"],
         "returnType": "APIThreadChannel & { message: APIMessage }",
         "messageKey": ".message"
       },
@@ -453,7 +462,7 @@
         "apiRoute": "[joinedOnly ? \"channelJoinedArchivedThreads\" : \"channelThreads\"]",
         "name": "listArchivedThreads",
         "returnType": "RESTGetAPIChannelUsersThreadsArchivedResult",
-        "imports": ["type RESTGetAPIChannelUsersThreadsArchivedResult"]
+        "imports": ["RESTGetAPIChannelUsersThreadsArchivedResult"]
       },
       "docs": {
         "description": "Returns a list of archived threads in the channel. Alternatively, returns a list of joined private threads in the channel.",
@@ -702,7 +711,7 @@
     "PutAPIGuildTemplate": {
       "params": ["url.guildId", "url.code: string"],
       "overrides": {
-        "imports": ["type RESTPutAPIGuildTemplateSyncResult"],
+        "imports": ["RESTPutAPIGuildTemplateSyncResult"],
         "name": "syncTemplate",
         "returnType": "RESTPutAPIGuildTemplateSyncResult"
       },
@@ -839,7 +848,7 @@
       "overrides": {
         "dataType": "T extends \"@me\" ? RESTPatchAPICurrentGuildMemberJSONBody : RESTPatchAPIGuildMemberJSONBody",
         "generic": "T extends \"@me\" | Snowflake & {}",
-        "imports": ["type RESTPatchAPICurrentGuildMemberJSONBody"]
+        "imports": ["RESTPatchAPICurrentGuildMemberJSONBody"]
       },
       "docs": {
         "description": "Modify attributes of a [guild member](/docs/resources/guild#guild-member-object).",
@@ -1197,10 +1206,14 @@
     "GetAPIGuildMessagesSearch": {
       "params": ["url.guildId", "params?"],
       "overrides": {
-        "dangerousReturnLogic": "const body = await res.json();if (res.status === 202) return new Promise((r) => setTimeout(() => r(searchMessages(guildId, params, $req)),(body.retry_after||0.5)*1000));return body",
+        "dangerousReturnLogic": [
+          "const body=await res.json();",
+          "if(res.status===202) return new Promise((r)=>setTimeout(()=>r(searchMessages(guildId,params,$req)),(body.retry_after||0.5)*1000));",
+          "return body"
+        ],
         "name": "searchMessages",
         "returnType": "APIMessageSearchResult",
-        "imports": ["type APIMessageSearchResult"]
+        "imports": ["APIMessageSearchResult"]
       },
       "docs": {
         "description": "Returns a list of messages without the `reactions` key that match a search query in the guild.",
@@ -1412,7 +1425,7 @@
       "overrides": {
         "name": "sendSound",
         "dataType": "RESTPostAPISoundboardSendSoundJSONBody",
-        "imports": ["type RESTPostAPISoundboardSendSoundJSONBody"]
+        "imports": ["RESTPostAPISoundboardSendSoundJSONBody"]
       },
       "flags": ["returnVoid"],
       "docs": {
@@ -1650,7 +1663,7 @@
     "GetAPIUserGuildMember": {
       "params": ["url.guildId"],
       "overrides": {
-        "imports": ["type APIGuildMember"],
+        "imports": ["APIGuildMember"],
         "name": "getCurrentUserMember",
         "returnType": "APIGuildMember"
       },
@@ -1671,8 +1684,7 @@
       "params": ["data"],
       "overrides": {
         "apiRoute": "userChannels",
-        "dangerousExtraLogic": "data = { recipient_id: data } as unknown as Snowflake",
-        "dataType": "Snowflake",
+        "dataKey": "recipient_id",
         "name": "createDM"
       },
       "docs": {
@@ -1733,7 +1745,7 @@
         "name": "modifyVoiceState",
         "dataType": "T extends \"@me\" ? RESTPatchAPIGuildVoiceStateCurrentMemberJSONBody : RESTPatchAPIGuildVoiceStateUserJSONBody",
         "generic": "T extends \"@me\" | Snowflake & {}",
-        "imports": ["type RESTPatchAPIGuildVoiceStateCurrentMemberJSONBody"]
+        "imports": ["RESTPatchAPIGuildVoiceStateCurrentMemberJSONBody"]
       },
       "flags": ["returnVoid"],
       "docs": {
@@ -1772,7 +1784,7 @@
       "params": ["url.webhookId", "url.webhookToken?: T"],
       "overrides": {
         "generic": "T extends string | undefined = undefined",
-        "imports": ["type RESTGetAPIWebhookWithTokenResult"],
+        "imports": ["RESTGetAPIWebhookWithTokenResult"],
         "returnType": "T extends string ? RESTGetAPIWebhookWithTokenResult : RESTGetAPIWebhookResult"
       },
       "docs": {
@@ -1788,7 +1800,7 @@
       "overrides": {
         "dataType": "T extends string ? RESTPatchAPIWebhookWithTokenJSONBody : RESTPatchAPIWebhookJSONBody",
         "generic": "T extends string | undefined = undefined",
-        "imports": ["type RESTPatchAPIWebhookWithTokenJSONBody", "type RESTPatchAPIWebhookWithTokenResult"],
+        "imports": ["RESTPatchAPIWebhookWithTokenJSONBody", "RESTPatchAPIWebhookWithTokenResult"],
         "returnType": "T extends string ? RESTPatchAPIWebhookWithTokenResult : RESTPatchAPIWebhookResult"
       },
       "docs": {
@@ -1811,7 +1823,7 @@
       "overrides": {
         "apiRoute": "webhook",
         "generic": "T extends RESTPostAPIWebhookWithTokenQuery",
-        "imports": ["type RESTPostAPIWebhookWithTokenQuery", "type RESTPostAPIWebhookWithTokenWaitResult"],
+        "imports": ["RESTPostAPIWebhookWithTokenQuery", "RESTPostAPIWebhookWithTokenWaitResult"],
         "name": "executeWebhook",
         "paramsType": "T",
         "returnType": "T[\"wait\"] extends true ? RESTPostAPIWebhookWithTokenWaitResult : void"

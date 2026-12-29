@@ -32,8 +32,12 @@
             "type": "object",
             "properties": {
               "apiRoute": { "type": "string" },
-              "dangerousExtraLogic": { "type": "string" },
-              "dangerousReturnLogic": { "type": "string" },
+              "dangerousExtraLogic": {
+                "anyOf": [{ "type": "string" }, { "type": "array", "items": { "type": "string" } }]
+              },
+              "dangerousReturnLogic": {
+                "anyOf": [{ "type": "string" }, { "type": "array", "items": { "type": "string" } }]
+              },
               "dataKey": { "type": "string" },
               "dataType": { "type": "string" },
               "fetchOptions": { "type": "object" },
