@@ -27,7 +27,7 @@ jobs:
         run: bun --bun turbo dist
 
       - name: Run Biome
-        run: bun --bun biome check
+        run: bun --bun biome check --error-on-warnings
 
       - name: Run tests
         run: bun --bun turbo test
