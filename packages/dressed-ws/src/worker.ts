@@ -49,7 +49,10 @@ const WSCodes = {
 } as const;
 
 function connectShard(url: string, config: ShardConfig, resume?: { sessionId: string; seq: number }) {
-  const ws = new WebSocket(url);
+  const connectURL = new URL(url);
+  if (!connectURL.searchParams.has("v")) connectURL.searchParams.set("v", "10");
+  connectURL.searchParams.set("encoding", "json");
+  const ws = new WebSocket(connectURL);
   const shardId = config.shard.toString();
   let seq = resume?.seq ?? null;
   let resumeData = resume && {
@@ -79,22 +82,11 @@ function connectShard(url: string, config: ShardConfig, resume?: { sessionId: st
         resume
           ? {
               op: GatewayOpcodes.Resume,
-              d: {
-                session_id: resume.sessionId,
-                seq: resume.seq,
-                token: config.token,
-              },
+              d: { session_id: resume.sessionId, seq: resume.seq, token: config.token },
             }
           : {
               op: GatewayOpcodes.Identify,
-              d: {
-                ...config,
-                properties: {
-                  os: platform,
-                  browser: "Dressed",
-                  device: "Dressed",
-                },
-              },
+              d: { ...config, properties: { os: platform, browser: "Dressed", device: "Dressed" } },
             },
       ),
     );
