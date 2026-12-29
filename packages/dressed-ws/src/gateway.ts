@@ -150,15 +150,16 @@ export function createConnection(
 
         if (newShardCount === prevShardCount) return;
 
-        const newWorkers = Math.ceil(newShardCount / shardsPerWorker);
-        while (newWorkers < workers.length) workers.pop()?.terminate();
-
         const maxConcurrency = bot.session_start_limit.max_concurrency;
-        const numBuckets = Math.floor(newShardCount / maxConcurrency);
+        const numBuckets = Math.ceil(newShardCount / maxConcurrency);
 
         for (let bucketId = 0; bucketId < numBuckets; ++bucketId) {
-          for (let i = 0; i < maxConcurrency; ++i) {
-            let worker = workers[Math.floor((bucketId * maxConcurrency + i) / shardsPerWorker)];
+          const shardsInBucket = Math.min(maxConcurrency, newShardCount - bucketId * maxConcurrency);
+
+          for (let i = 0; i < shardsInBucket; ++i) {
+            const shardId = bucketId * maxConcurrency + i;
+            let worker = workers[Math.floor(shardId / shardsPerWorker)];
+
             if (!worker) {
               worker = new Worker(new URL("./worker.js", import.meta.url));
               worker.on("message", ({ type, t, d, shard }: ParentMsg) => {
@@ -184,16 +185,20 @@ export function createConnection(
                 intents: intents.reduce((p, intent) => p | GatewayIntentBits[intent], 0),
                 ...rest,
                 bot,
-                shard: [bucketId * maxConcurrency + i, newShardCount],
+                shard: [shardId, newShardCount],
               },
             });
           }
+
           if (bucketId < numBuckets - 1) {
             await new Promise((res) => setTimeout(res, 5000));
           }
         }
 
         connection.shards.numShards = newShardCount;
+
+        const newWorkers = Math.ceil(newShardCount / shardsPerWorker);
+        while (newWorkers < workers.length) workers.pop()?.terminate();
 
         for (let i = 0; i < prevShardCount; ++i) {
           const worker = workers[Math.floor(i / prevShardCount)];
